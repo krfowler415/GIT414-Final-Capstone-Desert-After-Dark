@@ -1,0 +1,378 @@
+/* Adaptations Stylesheet */
+@layer overrides {
+  .expandable-cards-page .section-heading {
+    margin-block-start: var(--space-large);
+  }
+
+  .expandable-cards-page .section-lead {
+    max-inline-size: 65ch;
+    margin-inline: auto;
+  }
+
+  .expandable-cards-page .nav-link[aria-current="page"] {
+    color: var(--color-prickly-pear);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--color-prickly-pear);
+  }
+
+  .expandable-cards-page .nav-link[aria-current="page"]:hover {
+    color: var(--color-prickly-pear);
+    text-decoration: none;
+  }
+
+  /* Mobile: one column. Tablet and desktop: two columns. */
+  .expandable-cards-page .expandable-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-medium);
+  }
+
+  @media (min-width: 44rem) {
+    .expandable-cards-page .expandable-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Fixed-size cards: opening a card does not resize the grid. */
+  .expandable-cards-page .expandable-card {
+    position: relative;
+    isolation: isolate;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 13rem;
+    aspect-ratio: 16 / 10;
+    color: var(--color-text);
+    overflow: hidden;
+    border: 1px solid var(--color-rock-umber);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    transition: border-color 250ms ease;
+  }
+
+  /* Pink border on hover only, or while the card is selected. */
+  @media (hover: hover) {
+    .expandable-cards-page .expandable-card:hover {
+      border-color: var(--color-prickly-pear);
+    }
+  }
+
+  .expandable-cards-page .expandable-card.is-open {
+    border-color: var(--color-prickly-pear);
+  }
+
+  .expandable-cards-page .expandable-card:has(.expandable-card__toggle:focus-visible) {
+    border-color: var(--color-prickly-pear);
+    outline: 3px solid var(--color-prickly-pear);
+    outline-offset: 3px;
+  }
+
+  /* Responsive images fill the card; CSS controls cropping. */
+  .expandable-cards-page .expandable-card__media,
+  .expandable-cards-page .expandable-card__media picture,
+  .expandable-cards-page .expandable-card__image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .expandable-cards-page .expandable-card__media {
+    z-index: 0;
+  }
+
+  .expandable-cards-page .expandable-card__image {
+    object-fit: cover;
+    object-position: center;
+    transition: transform 650ms cubic-bezier(.25, 1, .25, 1);
+  }
+
+  @media (hover: hover) {
+    .expandable-cards-page .expandable-card:hover .expandable-card__image {
+      transform: scale(1.04);
+    }
+  }
+
+  .expandable-cards-page .expandable-card.is-open .expandable-card__image,
+  .expandable-cards-page .expandable-card:has(.expandable-card__toggle:focus-visible) .expandable-card__image {
+    transform: scale(1.04);
+  }
+
+  /* A dark gradient to keep the overview readable. */
+  .expandable-cards-page .expandable-card::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+    background: linear-gradient(
+      to top,
+      rgb(17 19 26 / .98),
+      rgb(17 19 26 / .82) 36%,
+      rgb(17 19 26 / .12) 100%
+      );
+    pointer-events: none;
+  }
+
+  /* An additional overlay fades in during hover and selection. */
+  .expandable-cards-page .expandable-card::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+    background: rgb(17 19 26 / .65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 350ms ease;
+  }
+
+  @media (hover: hover) {
+    .expandable-cards-page .expandable-card:not(.is-open):hover::after {
+      opacity: .45;
+    }
+  }
+
+  .expandable-cards-page .expandable-card:has(.expandable-card__toggle:focus-visible):not(.is-open)::after {
+    opacity: .45;
+  }
+
+  .expandable-cards-page .expandable-card.is-open::after {
+    opacity: 1;
+  }
+
+  /* Title, intro, and hover teaser on the closed card. */
+  .expandable-cards-page .expandable-card__overview {
+    position: absolute;
+    z-index: 2;
+    inset-inline: var(--space-large);
+    inset-block-end: var(--space-large);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+    transition: opacity 250ms ease,
+      transform 450ms cubic-bezier(.25, 1, .25, 1),
+      visibility 250ms;
+  }
+
+  .expandable-cards-page .expandable-card__overview h2 {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .expandable-cards-page .expandable-card__overview p {
+    margin-block-end: 0;
+    color: var(--color-text);
+  }
+
+  .expandable-cards-page .expandable-card__teaser {
+    max-block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(.5rem);
+    transition: max-block-size 450ms ease,
+      opacity 300ms ease,
+      transform 450ms ease;
+  }
+
+  .expandable-cards-page .expandable-card__teaser::after {
+    color: var(--color-prickly-pear);
+    font-weight: 600;
+    white-space: nowrap;
+    content: " Read more…";
+  }
+
+  @media (hover: hover) {
+    .expandable-cards-page .expandable-card:not(.is-open):hover .expandable-card__overview {
+      transform: translateY(-.25rem);
+    }
+
+    .expandable-cards-page .expandable-card:not(.is-open):hover .expandable-card__teaser {
+      max-block-size: 4rem;
+      padding-block-start: var(--space-small);
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .expandable-cards-page .expandable-card:has(.expandable-card__toggle:focus-visible):not(.is-open) .expandable-card__overview {
+    transform: translateY(-.25rem);
+  }
+
+  .expandable-cards-page .expandable-card:has(.expandable-card__toggle:focus-visible):not(.is-open) .expandable-card__teaser {
+    max-block-size: 4rem;
+    padding-block-start: var(--space-small);
+    opacity: 1;
+    transform: none;
+  }
+
+  .expandable-cards-page .expandable-card.is-open .expandable-card__overview {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1rem);
+  }
+
+  .expandable-cards-page .expandable-card__toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    color: inherit;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .expandable-cards-page .expandable-card__toggle:focus-visible {
+    outline: none;
+  }
+
+  .expandable-cards-page .expandable-card.is-open .expandable-card__toggle {
+    inset-block: var(--space-small) auto;
+    inset-inline: auto var(--space-small);
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+
+  .expandable-cards-page .expandable-card__indicator {
+    position: absolute;
+    inset-block-start: var(--space-medium);
+    inset-inline-end: var(--space-medium);
+    z-index: 5;
+    color: var(--color-prickly-pear);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+  }
+
+  @media (hover: hover) {
+    .expandable-cards-page .expandable-card:hover .expandable-card__indicator {
+      opacity: 1;
+    }
+  }
+
+  .expandable-cards-page .expandable-card.is-open .expandable-card__indicator,
+  .expandable-cards-page .expandable-card:has(.expandable-card__toggle:focus-visible) .expandable-card__indicator {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .expandable-cards-page .expandable-card__indicator {
+      opacity: 1;
+    }
+  }
+
+  /* Expanded details scroll inside the fixed card. */
+  .expandable-cards-page .expandable-card__details {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    padding: var(--space-large);
+    padding-inline-end: calc(var(--space-large) + var(--space-small));
+    color: var(--color-text);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem);
+    overscroll-behavior: contain;
+    pointer-events: none;
+    scrollbar-color: var(--color-prickly-pear) transparent;
+    transition: opacity 350ms ease,
+      transform 450ms cubic-bezier(.25, 1, .25, 1),
+      visibility 350ms;
+  }
+
+  .expandable-cards-page .expandable-card.is-open .expandable-card__details {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .expandable-cards-page .expandable-card__details h2 {
+    padding-inline-end: 2rem;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    color: var(--color-text);
+  }
+
+  .expandable-cards-page .expandable-card__details p {
+    margin-block-end: var(--space-medium);
+    color: var(--color-text);
+  }
+
+  .expandable-cards-page .expandable-card__details p:last-child {
+    margin-block-end: 0;
+  }
+
+  .expandable-cards-page .expandable-card__details:focus-visible {
+    outline: 3px solid var(--color-prickly-pear);
+    outline-offset: -4px;
+  }
+
+  .expandable-cards-page .expandable-card--echolocation .expandable-card__image {
+    object-fit: cover;
+    background: var(--color-deep-night);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .expandable-cards-page .expandable-card,
+    .expandable-cards-page .expandable-card__image,
+    .expandable-cards-page .expandable-card__overview,
+    .expandable-cards-page .expandable-card__teaser,
+    .expandable-cards-page .expandable-card__indicator,
+    .expandable-cards-page .expandable-card__details,
+    .expandable-cards-page .expandable-card::after {
+      transition: none;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    .expandable-cards-page .expandable-grid {
+      display: block;
+    }
+
+    .expandable-cards-page .expandable-card {
+      aspect-ratio: auto;
+      min-block-size: 0;
+      margin-block-end: var(--space-medium);
+      padding: var(--space-medium);
+      color: black;
+      background: white;
+      break-inside: avoid;
+    }
+
+    .expandable-cards-page .expandable-card__media,
+    .expandable-cards-page .expandable-card::before,
+    .expandable-cards-page .expandable-card::after,
+    .expandable-cards-page .expandable-card__overview,
+    .expandable-cards-page .expandable-card__toggle,
+    .expandable-cards-page .expandable-card__indicator {
+      display: none;
+    }
+
+    .expandable-cards-page .expandable-card__details,
+    .expandable-cards-page .expandable-card.is-open .expandable-card__details {
+      position: static;
+      padding: 0;
+      color: black;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      overflow: visible;
+    }
+
+    .expandable-cards-page .expandable-card__details h2,
+    .expandable-cards-page .expandable-card__details p,
+    .expandable-cards-page .expandable-card__details .category-tag {
+      color: black;
+    }
+  }
+}
