@@ -1,0 +1,231 @@
+/* Challenges Stylesheet */
+@layer overrides {
+  .sky-view {
+    --skyglow: 0;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    aspect-ratio: 3 / 1;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .sky-view picture,
+  .sky-view img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .sky-view img {
+    object-position: center bottom;
+  }
+
+  /* Both images use the same landscape. Heavy skyglow also lifts the foreground exposure. */
+  .sky-view .sky-view__glow {
+    position: absolute;
+    inset: 0;
+    opacity: var(--skyglow);
+    pointer-events: none;
+  }
+
+  #sky-controls {
+    margin-block-start: var(--space-medium);
+  }
+
+  #sky-controls .sky-control-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-small);
+    font-weight: 600;
+  }
+
+  #sky-light {
+    --sky-fill: 50%;
+    --sky-thumb-color: var(--color-ocotillo);
+    --sky-thumb-shadow: none;
+    --sky-track: linear-gradient(to right,
+      var(--color-ocotillo) 0%,
+      var(--color-ocotillo) var(--sky-fill),
+      #414149 var(--sky-fill),
+      #414149 100%);
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: 2rem;
+    margin: var(--space-small) 0 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  #sky-light::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    border-radius: 1rem;
+    background: var(--sky-track);
+  }
+
+  #sky-light::-webkit-slider-thumb {
+    box-sizing: border-box;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: -0.375rem;
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+    background: var(--sky-thumb-color);
+    box-shadow: var(--sky-thumb-shadow);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  #sky-light::-moz-range-track {
+    height: 0.375rem;
+    border-radius: 1rem;
+    background: var(--sky-track);
+  }
+
+  #sky-light::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+    background: var(--sky-thumb-color);
+    box-shadow: var(--sky-thumb-shadow);
+  }
+
+  @media (hover: hover) {
+    #sky-light:hover {
+      --sky-thumb-shadow: 0 0 0 0.25rem #F08A4B25;
+    }
+  }
+
+  #sky-light:active {
+    --sky-thumb-color: #FFC18F;
+    --sky-thumb-shadow: 0 0 0 0.375rem #F08A4B40;
+  }
+
+  #sky-light:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: 3px;
+  }
+
+  @media (forced-colors: active) {
+    #sky-light {
+      --sky-track: linear-gradient(to right,
+        Highlight 0%, Highlight var(--sky-fill),
+        GrayText var(--sky-fill), GrayText 100%);
+      --sky-thumb-color: Highlight;
+      --sky-thumb-shadow: none;
+      forced-color-adjust: none;
+    }
+
+    #sky-light::-webkit-slider-thumb {
+      border-color: CanvasText;
+    }
+
+    #sky-light::-moz-range-thumb {
+      border-color: CanvasText;
+    }
+
+    #sky-light:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  .sky-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-medium);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .sky-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-block: var(--space-small) 0;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .sky-note svg {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--color-desert-sand);
+  }
+
+  .sky-fact {
+    margin-block-start: var(--space-large);
+  }
+
+  .sky-fact .fun-fact__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-medium);
+    align-items: center;
+  }
+
+  .sky-fact h3 span {
+    display: inline-block;
+  }
+
+  .sky-fact h3 span + span {
+    margin-inline-start: 0.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .sky-fact .fun-fact__layout {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: var(--space-medium);
+      justify-content: stretch;
+    }
+
+    .sky-fact h3 span {
+      display: block;
+    }
+
+    .sky-fact h3 span + span {
+      margin: 0.5rem 0 0;
+    }
+  }
+
+  .sky-fact h3 {
+    margin-block-end: 0;
+    font-size: 1.25rem;
+    color: var(--color-palo-verde);
+  }
+
+  .sky-information {
+    margin-block-start: var(--space-large);
+    padding-block-start: var(--space-large);
+    border-block-start: 1px solid var(--color-rock-umber);
+  }
+
+  .sky-information h3 {
+    color: var(--color-desert-sand);
+  }
+
+  @media (max-width: 43.99rem) {
+    .sky-view {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .sky-fact .fun-fact__layout {
+      gap: 1.5rem;
+    }
+
+    .sky-fact h3 span + span {
+      margin: 0;
+    }
+
+    .sky-fact p:not(:last-child) {
+      margin-bottom: 0.75rem;
+    }
+  }
+}
