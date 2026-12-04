@@ -420,10 +420,9 @@
 
   /* Text color hierarchy */
   @media screen {
-    .stage h3 {
-      color: var(--color-desert-sand);
-    }
-
+    .planning h3,
+    .packing h3,
+    .view-copy h3,
     .gear strong {
       color: var(--color-text);
     }
