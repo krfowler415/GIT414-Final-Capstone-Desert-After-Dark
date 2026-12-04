@@ -24,6 +24,7 @@ function setCardOpen(card, open, restoreFocus = true) {
 }
 
 expandableCards.forEach((card) => {
+  setCardOpen(card, false, false);
   const toggle = card.querySelector('.expandable-card__toggle');
 
   toggle.addEventListener('click', () => {
@@ -65,3 +66,5 @@ document.addEventListener('keydown', (event) => {
     }
   });
 });
+
+document.body.classList.add('expandable-cards-ready');
