@@ -35,6 +35,7 @@ function openLinkedAnimal() {
 }
 
 profileCards.forEach((card) => {
+  flipCard(card, false);
   const moreButton = card.querySelector('.profile-card__show');
   const backButton = card.querySelector('.profile-card__hide');
 
@@ -55,6 +56,8 @@ profileCards.forEach((card) => {
     moreButton.focus({ preventScroll: true });
   });
 });
+
+document.body.classList.add('profile-cards-ready');
 
 // After images/styles load, ensure fragment scrolling lands on the opened card.
 if (document.readyState === 'complete') {
