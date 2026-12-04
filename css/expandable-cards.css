@@ -331,6 +331,51 @@
       transition: none;
     }
   }
+
+  /* Keep the full content available until JavaScript initializes */
+  @media screen {
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card {
+      aspect-ratio: auto;
+      min-block-size: 0;
+    }
+
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card__media {
+      position: relative;
+      block-size: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card::before,
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card::after,
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card__overview,
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card__toggle,
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card__indicator {
+      display: none;
+    }
+
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card__details {
+      position: static;
+      padding: var(--space-medium);
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      overflow: visible;
+      pointer-events: auto;
+      transition: none;
+    }
+
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card__details h2 {
+      padding: 0;
+    }
+
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card:hover {
+      border-color: var(--color-rock-umber);
+    }
+
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card:hover .expandable-card__image {
+      transform: none;
+    }
+  }
 }
 
 @layer print {
