@@ -28,6 +28,7 @@ expandableCards.forEach((card) => {
   const toggle = card.querySelector('.expandable-card__toggle');
 
   toggle.addEventListener('click', () => {
+    document.body.classList.add('expandable-cards-animated');
     const opening = !card.classList.contains('is-open');
 
     // Selecting another card closes the previous one.
