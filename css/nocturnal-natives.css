@@ -257,6 +257,18 @@
       margin-block: 0.25rem;
     }
   }
+
+  /* Text color hierarchy */
+  @media screen {
+    .natives-page .profile-card__back h2 {
+      color: var(--color-desert-sand);
+    }
+
+    .natives-page .profile-card__back > p,
+    .natives-page .profile-card__fact p {
+      color: var(--color-muted);
+    }
+  }
   
   /* Default to static cards until JavaScript initializes the controls. */
   @media screen {
