@@ -68,12 +68,8 @@
 
   /* Text color hierarchy */
   @media screen {
-    .about-copy h2 {
-      color: var(--color-desert-sand);
-    }
-
     .about-copy summary {
-      color: var(--color-text);
+      color: var(--color-desert-sand);
     }
   }
 }
