@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Explore ways to observe nocturnal Sonoran Desert wildlife safely and responsibly."
+    >
+    <title>Exploring the Night | Desert After Dark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/exploring-the-night.css">
+    <script defer src="js/exploring-the-night.js"></script>
+    <script defer src="js/navigation.js"></script>
+  </head>
+  <body class="field-page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-layout">
+        <a class="site-name" href="index.html">Desert After Dark</a>
+        <nav aria-label="Main navigation">
+          <div id="menuToggle">
+            <input id="menuCheckbox" type="checkbox" aria-controls="menu" aria-label="Toggle navigation menu">
+            <span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span>
+            <ul id="menu" class="nav-list">
+              <li><a class="nav-link" href="nocturnal-natives.html">Nocturnal Natives</a></li>
+              <li><a class="nav-link" href="adaptations.html">Adaptations</a></li>
+              <li><a class="nav-link" href="challenges.html">Challenges</a></li>
+              <li><a class="nav-link" href="exploring-the-night.html" aria-current="page">Exploring the Night</a></li>
+              <li><a class="nav-link" href="about.html">About</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container" tabindex="-1">
+      <header class="section-heading">
+        <h1>Exploring the Night</h1>
+        <p class="section-lead">A practical field guide to experiencing the Sonoran Desert after sunset, safely and responsibly.</p>
+      </header>
+      <section class="stage" aria-labelledby="before">
+        <h2 id="before">Before You Go</h2>
+        <div class="before-grid">
+          <div class="planning">
+            <h3>Plan your outing</h3>
+            <p>Start with a familiar trail at dusk. Arriving before sunset gives you time to get your bearings before the desert grows dark.</p>
+            <dl>
+              <div class="planning-point">
+                <dt>Find a place</dt>
+                <dd>Choose a short trail that allows after-dark access, or join a ranger-led night walk.</dd>
+              </div>
+              <div class="planning-point">
+                <dt>Check the conditions</dt>
+                <dd>Check trail hours, the forecast, moonlight, and heat or flash-flood warnings.</dd>
+              </div>
+              <div class="planning-point">
+                <dt>Make a plan</dt>
+                <dd>Go with a companion if possible. Share your route and expected return time.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="packing">
+            <h3>Pack your essentials</h3>
+            <p class="muted">Check each group as you pack. Observation gear is optional.</p>
+            <form id="prep-form">
+              <div class="status" hidden><span id="prep-status" aria-live="polite"> 0 of 6 groups reviewed </span></div>
+              <div class="gear-grid" role="group" aria-label="Equipment checklist">
+                <label class="gear" for="gear-1">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z"></path>
+                  </svg>
+                  <input id="gear-1" type="checkbox" name="ready">
+                  <strong> Water &amp; snacks </strong> <span> Water for your route, plus extra; snacks </span>
+                </label>
+                <label class="gear" for="gear-2">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 3h8v4l-2 4v10h-4V11L8 7zM8 7h8M10 14h4"></path>
+                  </svg>
+                  <input id="gear-2" type="checkbox" name="ready">
+                  <strong> Lighting </strong> <span> Dim red-light headlamp, backup light, batteries </span>
+                </label>
+                <label class="gear" for="gear-3">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 3h7v9l4 3 5 1v5H3v-4l2-5zM3 18h18"></path>
+                  </svg>
+                  <input id="gear-3" type="checkbox" name="ready">
+                  <strong> Clothing &amp; footwear </strong> <span> Sturdy shoes, long pants, layers </span>
+                </label>
+                <label class="gear" for="gear-4">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m8 16 2-6 6-2-2 6z"></path>
+                  </svg>
+                  <input id="gear-4" type="checkbox" name="ready">
+                  <strong> Navigation </strong> <span> Offline map, charged phone </span>
+                </label>
+                <label class="gear" for="gear-5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="7" cy="16" r="4"></circle>
+                    <circle cx="17" cy="16" r="4"></circle>
+                    <path d="M3 16l2-10h4l2 10m2 0 2-10h4l2 10M11 10h2"></path>
+                  </svg>
+                  <input id="gear-5" type="checkbox" name="ready">
+                  <strong> Observation gear </strong> <span> Binoculars or passive night vision </span>
+                </label>
+                <label class="gear" for="gear-6">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="18" height="15" rx="2" x="3" y="6"></rect>
+                    <path d="M9 6V3h6v3m-3 4v7m-3.5-3.5h7"></path>
+                  </svg>
+                  <input id="gear-6" type="checkbox" name="ready">
+                  <strong> Emergency supplies </strong> <span> First aid, whistle, personal medications </span>
+                </label>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="stage" aria-labelledby="field">
+        <h2 id="field">Out After Dark</h2>
+        <div class="field-grid">
+          <figure class="night-photo">
+            <div class="night-view">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="images/ringtail-320.webp 320w, images/ringtail-640.webp 640w, images/ringtail-750.webp 750w"
+                  sizes="(min-width: 64rem) 34rem, calc(100vw - 2rem)"
+                >
+                <img
+                  src="images/ringtail-750.jpg"
+                  srcset="images/ringtail-320.jpg 320w, images/ringtail-640.jpg 640w, images/ringtail-750.jpg 750w"
+                  sizes="(min-width: 64rem) 34rem, calc(100vw - 2rem)"
+                  width="750"
+                  height="500"
+                  alt="Ringtail on rocks, with an illustrative green night-vision treatment"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="viewfinder" aria-hidden="true"> <i> </i> <i> </i> <i> </i> <i> </i> </span>
+            </div>
+          </figure>
+          <div class="view-copy">
+            <h3>Seeing without disturbing</h3>
+            <p><strong> Let your eyes adjust. </strong> Give yourself 20–30 minutes in natural darkness. Bright lights and phone screens can interrupt this adjustment.</p>
+            <p><strong> Observe without adding light. </strong> Flashlights can disrupt natural wildlife behavior. Passive night-vision equipment amplifies available light instead of illuminating animals. The ringtail image shows a simulated view.</p>
+            <p><strong> Use red light for navigation. </strong> A dim red-light headlamp helps preserve your night vision. Aim it toward the trail, never at wildlife, and use brighter light if needed for safe footing.</p>
+          </div>
+        </div>
+        <div class="observation">
+          <p class="muted">Experiencing the desert at night involves more than just seeing wildlife. Slow down and pay attention to your surroundings.</p>
+          <div class="clue-grid">
+            <div class="clue">
+              <div>
+                <h3>Listen</h3>
+                <p>Pause and listen for owl calls, distant coyotes, insects and rustling vegetation.</p>
+              </div>
+            </div>
+            <div class="clue">
+              <div>
+                <h3>Look</h3>
+                <p>Scan habitat edges for movement, tracks and signs of recent activity.</p>
+              </div>
+            </div>
+            <div class="clue">
+              <div>
+                <h3>Wait</h3>
+                <p>Find a safe observation spot and allow wildlife to emerge naturally.</p>
+              </div>
+            </div>
+          </div>
+          <p class="wildlife-link"><a class="context-link" href="nocturnal-natives.html"> <span>What might you encounter?</span> <span aria-hidden="true">→</span> </a></p>
+        </div>
+      </section>
+      <section class="responsible" aria-labelledby="responsible">
+        <h2 id="responsible"><span> Explore </span> <span> Responsibly </span></h2>
+        <ul class="safety-grid">
+          <li>Use marked trails; pack out all trash.</li>
+          <li>Watch your step; avoid dark crevices.</li>
+          <li>If you encounter a rattlesnake, stop and slowly <span class="keep-together">back away.</span></li>
+          <li>Maintain a safe distance; never feed, handle or <span class="keep-together">pursue wildlife.</span></li>
+          <li>Leave nests, burrows and shelters undisturbed.</li>
+          <li>Turn back if you feel unwell or conditions become unsafe.</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p class="u-mb-0">Desert After Dark — GIT 414 Capstone</p>
+      </div>
+    </footer>
+  </body>
+</html>
