@@ -1,0 +1,420 @@
+/* Exploring the Night Stylesheet */
+@layer overrides {
+  .field-page .section-heading {
+    margin-block: var(--space-large) var(--space-section);
+  }
+
+  .field-page .section-lead {
+    max-inline-size: 65ch;
+    margin: var(--space-small) auto 0;
+  }
+
+  .field-page .nav-link[aria-current="page"] {
+    color: var(--color-prickly-pear);
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-prickly-pear);
+  }
+
+  .stage {
+    margin-block-end: var(--space-section);
+  }
+
+  .stage > h2 {
+    padding-block-end: var(--space-small);
+    margin-block-end: var(--space-large);
+    border-bottom: 1px solid var(--color-rock-umber);
+  }
+
+  .before-grid, .field-grid, .clue-grid, .safety-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-large);
+  }
+
+  .before-grid {
+    align-items: start;
+  }
+
+  .planning > p {
+    max-inline-size: 46ch;
+  }
+
+  .planning dl {
+    margin: 0;
+  }
+
+  .planning dt {
+    margin-block-end: 0.25rem;
+    color: var(--color-desert-sand);
+    font-weight: 600;
+  }
+
+  .planning dd {
+    margin: 0 0 var(--space-medium);
+    color: var(--color-muted);
+  }
+
+  .planning-point + .planning-point {
+    margin-block-start: var(--space-medium);
+  }
+
+  .planning dd {
+    margin-block-end: 0;
+  }
+
+  .muted {
+    color: var(--color-muted);
+  }
+
+  .packing > p {
+    margin-block-end: var(--space-small);
+  }
+
+  .status {
+    margin-block-end: var(--space-medium);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .gear-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: var(--space-small);
+  }
+
+  .gear {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+    align-items: center;
+    align-content: start;
+    gap: var(--space-small);
+    padding: var(--space-medium);
+    background: var(--color-surface);
+    border: 1px solid var(--color-rock-umber);
+    border-radius: var(--radius-card);
+    cursor: pointer;
+  }
+
+  .gear svg {
+    grid-column: 1;
+    grid-row: 1;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-ocotillo);
+  }
+
+  .gear input {
+    grid-column: 3;
+    grid-row: 1;
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    border: 1px solid #777780;
+    border-radius: 0.1875rem;
+    background: #292930;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .gear input:checked {
+    border-color: var(--color-prickly-pear);
+    background-color: var(--color-prickly-pear);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8 L6.5 11 L12.5 4.5' fill='none' stroke='%2311131A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .gear input,
+    .gear input:checked {
+      background: revert;
+      border: revert;
+      -webkit-appearance: auto;
+      appearance: auto;
+    }
+  }
+
+  .gear strong {
+    grid-column: 2;
+    grid-row: 1;
+    line-height: 1.25;
+    font-size: 1rem;
+  }
+
+  .gear span {
+    grid-column: 1 / -1;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .gear:has(input:checked), .gear:hover {
+    border-color: var(--color-prickly-pear);
+  }
+
+  .gear:has(input:focus-visible) {
+    outline: var(--focus-outline);
+    outline-offset: 3px;
+  }
+
+  .field-grid {
+    align-items: center;
+  }
+
+  .night-photo {
+    margin: 0;
+  }
+
+  .night-view {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--color-rock-umber);
+    border-radius: var(--radius-card);
+    background: var(--color-deep-night);
+  }
+
+  .night-view img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(.95) contrast(1.1) sepia(1) hue-rotate(65deg) saturate(1.25);
+  }
+
+  .night-view::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: radial-gradient(ellipse, transparent 45%, #08100877), repeating-linear-gradient(0deg, transparent 0 3px, #00000013 3px 4px);
+    pointer-events: none;
+  }
+
+  .viewfinder i {
+    position: absolute;
+    z-index: 1;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0 solid var(--color-palo-verde);
+  }
+
+  .viewfinder i:nth-child(1) {
+    top: .75rem;
+    left: .75rem;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .viewfinder i:nth-child(2) {
+    top: .75rem;
+    right: .75rem;
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+
+  .viewfinder i:nth-child(3) {
+    bottom: .75rem;
+    left: .75rem;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .viewfinder i:nth-child(4) {
+    bottom: .75rem;
+    right: .75rem;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+
+  .view-copy p {
+    max-inline-size: 52ch;
+    margin-block-end: var(--space-medium);
+  }
+
+  .view-copy strong {
+    color: var(--color-desert-sand);
+  }
+
+  .night-view picture {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .view-copy p:last-child {
+    margin-block-end: 0;
+  }
+
+  .observation {
+    margin-block-start: var(--space-section);
+  }
+
+  .observation > p {
+    margin-block-end: var(--space-medium);
+  }
+
+  .clue-grid {
+    gap: var(--space-large);
+  }
+
+  .clue h3 {
+    margin: 0 0 var(--space-small);
+    font: 600 1rem/1.25 Figtree, Arial, sans-serif;
+    color: var(--color-desert-sand);
+  }
+
+  .clue p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .observation .wildlife-link {
+    margin-block: var(--space-large) 0;
+    text-align: center;
+  }
+
+  .context-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-prickly-pear);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .context-link:hover span:first-child,
+  .context-link:focus-visible span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+
+  .responsible {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-medium);
+    align-items: center;
+    padding: var(--space-large);
+    background: var(--color-surface);
+    border: 1px solid var(--color-palo-verde);
+    border-radius: var(--radius-card);
+  }
+
+  .responsible > h2 {
+    margin: 0;
+    color: var(--color-palo-verde);
+    font-size: 1.25rem;
+  }
+
+  .responsible > h2 span {
+    display: inline-block;
+  }
+
+  .responsible > h2 span + span {
+    margin-inline-start: 0.25rem;
+  }
+
+  .responsible .safety-grid {
+    row-gap: var(--space-small);
+    margin: 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  .responsible li {
+    margin: 0;
+  }
+
+  @media (min-width: 26rem) {
+    .gear-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .clue-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .safety-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .before-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-section);
+      align-items: stretch;
+    }
+
+    .planning {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .planning dl {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gear {
+      padding-block: 0.7rem;
+    }
+
+    .status {
+      margin-block-end: var(--space-small);
+    }
+
+    .field-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-section);
+    }
+
+    .responsible > h2 span {
+      display: block;
+    }
+
+    .responsible > h2 span + span {
+      margin: 0.5rem 0 0;
+    }
+
+    .responsible {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: var(--space-medium);
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .responsible .safety-grid {
+      column-gap: 1rem;
+      row-gap: 0.5rem;
+      align-items: start;
+      max-inline-size: 48rem;
+      width: 100%;
+    }
+
+    .safety-grid .keep-together {
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .responsible {
+      gap: 1.5rem;
+    }
+
+    .responsible > h2 span + span {
+      margin: 0;
+    }
+
+    .responsible .safety-grid {
+      column-gap: 2rem;
+      max-inline-size: 54rem;
+    }
+  }
+}
