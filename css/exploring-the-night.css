@@ -70,12 +70,6 @@
     margin-block-end: var(--space-small);
   }
 
-  .status {
-    margin-block-end: var(--space-medium);
-    font-size: 0.875rem;
-    color: var(--color-muted);
-  }
-
   .gear-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -364,10 +358,6 @@
 
     .gear {
       padding-block: 0.7rem;
-    }
-
-    .status {
-      margin-block-end: var(--space-small);
     }
 
     .field-grid {
