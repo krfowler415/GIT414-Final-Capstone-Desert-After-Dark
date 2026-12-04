@@ -65,4 +65,15 @@
     color: var(--color-prickly-pear);
     overflow-wrap: anywhere;
   }
+
+  /* Text color hierarchy */
+  @media screen {
+    .about-copy h2 {
+      color: var(--color-desert-sand);
+    }
+
+    .about-copy summary {
+      color: var(--color-text);
+    }
+  }
 }
