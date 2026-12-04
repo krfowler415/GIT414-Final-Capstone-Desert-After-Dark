@@ -332,6 +332,13 @@
     }
   }
 
+  /* Text color hierarchy */
+  @media screen {
+    .expandable-cards-page:not(.expandable-cards-ready) .expandable-card__details p {
+      color: var(--color-muted);
+    }
+  }
+
   /* Keep the full content available until JavaScript initializes */
   @media screen {
     .expandable-cards-page:not(.expandable-cards-ready) .expandable-card {
@@ -374,6 +381,13 @@
 
     .expandable-cards-page:not(.expandable-cards-ready) .expandable-card:hover .expandable-card__image {
       transform: none;
+    }
+  }
+
+  /* Prevent card transitions during initialization. */
+  @media screen {
+    .expandable-cards-page:not(.expandable-cards-animated) .expandable-card__details {
+      transition: none;
     }
   }
 }
