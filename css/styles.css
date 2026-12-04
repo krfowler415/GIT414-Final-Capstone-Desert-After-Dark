@@ -1,0 +1,742 @@
+/* Desert After Dark - GIT 414 Capstone Stylesheet */
+/* Shared Styles */
+@layer reset, base, layout, components, utilities, states, overrides, print;
+
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body, h1, h2, h3, p, ul {
+    margin: 0;
+  }
+}
+
+@layer base {
+  :root {
+    /* Colors */
+    --color-deep-night: #11131A;
+    --color-dusk-surface: #1B1C24;
+    --color-rock-umber: #2B2522;
+    --color-prickly-pear: #D97BB4;
+    --color-ocotillo: #F08A4B;
+    --color-palo-verde: #8DBF7A;
+    --color-desert-sand: #D8B98A;
+
+    /* Supporting text colors and semantic uses */
+    --color-text: #EDE8E1;
+    --color-muted: #C5BDB2;
+    --color-background: var(--color-deep-night);
+    --color-surface: var(--color-dusk-surface);
+    --color-link: var(--color-desert-sand);
+    --color-focus: var(--color-desert-sand);
+
+    /* Typography and spacing */
+    --font-body: 'Outfit', Arial, Helvetica, sans-serif;
+    --font-size-body: 1rem;
+    --space-small: 0.5rem;
+    --space-medium: 1rem;
+    --space-large: 1.5rem;
+    --space-section: 3rem;
+    --radius-small: 0.375rem;
+    --radius-card: 0.75rem;
+    --focus-outline: 3px solid var(--color-focus);
+  }
+
+  html {
+    scroll-padding-block-start: 8rem;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100vh;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+    background: var(--color-background);
+  }
+
+  h1, h2, h3 {
+    font-family: 'Figtree', Arial, Helvetica, sans-serif;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  h2, h3 {
+    margin-block-end: var(--space-small);
+  }
+
+  p {
+    margin-bottom: var(--space-medium);
+  }
+
+  a {
+    color: var(--color-link);
+  }
+
+  img {
+    max-inline-size: 100%;
+  }
+}
+
+@layer layout {
+  .container {
+    inline-size: 100%;
+    max-inline-size: 70rem;
+    margin-inline: auto;
+    padding-inline: var(--space-medium);
+  }
+
+  .site-header .container,
+  .site-footer .container {
+    max-inline-size: none;
+    padding-inline: clamp(1rem, 3vw, 3rem);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  .header-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-medium);
+  }
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-small);
+    min-block-size: clamp(18rem, 31vw, 25rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    inline-size: 100vw;
+    content: "";
+    transform: translateX(-50%);
+    background-color: var(--color-deep-night);
+    background-image: linear-gradient(to bottom, rgba(17,19,26,.10), rgba(17,19,26,.18) 62%, var(--color-deep-night)),
+      url("../images/sonoran-desert-twilight.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    pointer-events: none;
+  }
+
+  .section-heading {
+    margin-block-end: var(--space-large);
+    text-align: center;
+  }
+
+  .section {
+    margin-block-end: var(--space-section);
+  }
+
+  .animal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-medium);
+  }
+
+  /* Medium layout */
+  @media (min-width: 44rem) and (max-width: 63.99rem) {
+    .animal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .animal-card:nth-child(3) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .animal-card:nth-child(3) .animal-card__media {
+      aspect-ratio: auto;
+    }
+  }
+
+  /* Wider layout */
+  @media (min-width: 64rem) {
+    .animal-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    html {
+      scroll-padding-block-start: 5.5rem;
+    }
+
+    .header-layout {
+      align-items: flex-start;
+    }
+  }
+}
+
+@layer components {
+  .site-header, .site-footer {
+    padding-block: var(--space-large);
+    background: var(--color-surface);
+  }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--color-rock-umber);
+  }
+
+  .site-footer {
+    margin-top: var(--space-section);
+    border-top: 1px solid var(--color-rock-umber);
+  }
+
+  .site-footer p {
+    font-size: 0.875rem;
+  }
+
+  .photo-credits {
+    margin-block-start: var(--space-medium);
+    font-size: 0.875rem;
+  }
+
+  .photo-credits summary {
+    cursor: pointer;
+  }
+
+  .photo-credits ul {
+    padding-inline-start: var(--space-large);
+  }
+
+  .photo-credits li {
+    margin-block: var(--space-small);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    color: var(--color-text);
+    text-shadow: 0 2px 14px var(--color-deep-night);
+  }
+
+  .hero-description {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    text-shadow: 0 2px 12px var(--color-deep-night);
+  }
+
+  .section-heading h2 {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+  }
+
+  .section-lead {
+    color: var(--color-text);
+  }
+
+  .site-name {
+    font-family: 'Figtree', Arial, Helvetica, sans-serif;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.5rem, 1vw, var(--space-medium));
+    list-style: none;
+    padding: 0;
+    font-size: 1rem;
+  }
+
+  .nav-link {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  #menuCheckbox, #menuToggle > span {
+    display: none;
+  }
+
+  @media (max-width: 47.99rem) {
+    #menuToggle {
+      position: relative;
+      z-index: 10;
+    }
+
+    #menuCheckbox {
+      position: absolute;
+      inset-block-start: -0.5rem;
+      inset-inline-start: -0.5rem;
+      z-index: 3;
+      display: block;
+      inline-size: 3rem;
+      block-size: 2.75rem;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    #menuToggle > span {
+      position: relative;
+      z-index: 2;
+      display: block;
+      inline-size: 2rem;
+      block-size: 0.25rem;
+      margin-block-end: 0.3rem;
+      border-radius: var(--radius-small);
+      background: var(--color-text);
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+
+    #menuCheckbox:focus-visible ~ span:first-of-type {
+      outline: var(--focus-outline);
+      outline-offset: 6px;
+    }
+
+    #menuCheckbox:checked ~ span:first-of-type {
+      transform: translateY(0.55rem) rotate(45deg);
+    }
+
+    #menuCheckbox:checked ~ span:nth-of-type(2) {
+      opacity: 0;
+    }
+
+    #menuCheckbox:checked ~ span:last-of-type {
+      transform: translateY(-0.55rem) rotate(-45deg);
+    }
+
+    #menu {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      z-index: 1;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      inline-size: min(20rem, 100vw);
+      block-size: auto;
+      max-block-size: 100vh;
+      max-block-size: 100dvh;
+      padding: 5rem var(--space-large) 2rem;
+      overflow-y: auto;
+      background: var(--color-surface);
+      border-inline-start: 1px solid var(--color-rock-umber);
+      box-shadow: 0 0 1rem #0008;
+      visibility: hidden;
+      transform: translateX(100%);
+      transition: transform 200ms ease, visibility 200ms;
+    }
+
+    #menuCheckbox:checked ~ #menu {
+      visibility: visible;
+      transform: translateX(0);
+    }
+  }
+
+  .button {
+    --button-background: var(--color-ocotillo);
+    --button-text: var(--color-deep-night);
+    display: inline-block;
+    padding: var(--space-small) var(--space-large);
+    border: 1px solid var(--button-background);
+    border-radius: var(--radius-small);
+    background: var(--button-background);
+    color: var(--button-text);
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .hero .button {
+    border-color: var(--color-surface);
+  }
+
+  .animal-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-rock-umber);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .animal-card__media {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 16 / 10;
+    background: var(--color-rock-umber);
+    overflow: hidden;
+  }
+
+  .animal-card__media::before {
+    position: absolute;
+    inset: -1rem;
+    z-index: -1;
+    content: "";
+    background-position: center;
+    background-size: cover;
+    filter: blur(16px) brightness(.55);
+    transform: scale(1.04);
+  }
+
+  .animal-card:nth-child(1) .animal-card__media::before {
+    background-image: url("../images/arizona-bark-scorpion-320.webp");
+  }
+
+  .animal-card:nth-child(2) .animal-card__media::before {
+    background-image: url("../images/elf-owl-320.webp");
+  }
+
+  .animal-card:nth-child(3) .animal-card__media::before {
+    background-image: url("../images/ringtail-320.webp");
+  }
+
+  .animal-card__media picture {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .animal-card__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .animal-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: var(--space-medium);
+  }
+
+  .animal-card__body p {
+    margin-bottom: var(--space-medium);
+  }
+
+  .animal-card__link {
+    margin-block-start: auto;
+    color: var(--color-prickly-pear);
+    font-weight: 600;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .animal-card__link::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .category-tag {
+    display: block;
+    margin-bottom: var(--space-small);
+    color: var(--color-desert-sand);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .fun-fact {
+    --fact-accent: var(--color-palo-verde);
+    container-type: inline-size;
+    padding: var(--space-large);
+    border: 1px solid var(--fact-accent);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .fun-fact__layout {
+    display: grid;
+    gap: var(--space-small);
+  }
+
+  @container (min-width: 34rem) {
+    .fun-fact__layout {
+      grid-template-columns: max-content minmax(0, max-content);
+      gap: var(--space-medium);
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .fun-fact h2 {
+    margin-block-end: 0;
+    font-size: 1.25rem;
+    color: var(--fact-accent);
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 30;
+    inset-inline-start: var(--space-medium);
+    inset-block-start: -5rem;
+    padding: var(--space-small);
+    color: var(--color-deep-night);
+    background: var(--color-desert-sand);
+  }
+}
+
+@layer utilities {
+  .u-muted {
+    color: var(--color-muted);
+  }
+
+  .u-max-text {
+    max-width: 75ch;
+  }
+
+  .u-mb-0 {
+    margin-bottom: 0;
+  }
+}
+
+@layer states {
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .button:hover {
+    color: var(--color-ocotillo);
+    text-decoration: none;
+    background: var(--color-deep-night);
+  }
+
+  .button:active {
+    color: var(--color-deep-night);
+    background: var(--color-ocotillo);
+  }
+
+  .nav-link[aria-current="page"] {
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-link);
+  }
+
+  .nav-link[aria-current="page"]:hover,
+  .site-name[aria-current="page"]:hover {
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: 3px;
+  }
+
+  .skip-link:focus-visible {
+    inset-block-start: var(--space-small);
+  }
+
+  @media (hover: hover) {
+    .animal-card:hover {
+      border-color: var(--color-prickly-pear);
+    }
+
+    .animal-card:hover h3,
+    .site-name:hover,
+    .nav-link:hover {
+      color: var(--color-prickly-pear);
+    }
+  }
+
+  .animal-card:hover .animal-card__link,
+  .animal-card:focus-within .animal-card__link {
+    opacity: 1;
+  }
+
+  .animal-card:focus-within {
+    border-color: var(--color-prickly-pear);
+  }
+
+  @media (hover: none) {
+    .animal-card__link {
+      opacity: 1;
+    }
+  }
+
+  .site-name:active,
+  .nav-link:active {
+    color: var(--color-prickly-pear);
+  }
+
+  @media (prefers-contrast: more) {
+    .animal-card, .fun-fact {
+      border-color: var(--color-desert-sand);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #menu, #menuToggle > span {
+      transition: none;
+    }
+  }
+}
+
+@layer overrides {
+  @media (min-width: 75rem) {
+    #fact .fun-fact__layout {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 1.5rem;
+      justify-content: stretch;
+      align-items: center;
+    }
+
+    #fact p {
+      font-size: 1.1rem;
+    }
+  }
+
+  @media (min-width: 44rem) and (max-width: 63.99rem) {
+    .animal-card:nth-child(3) {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 43.99rem) {
+    .hero {
+      min-block-size: 18rem;
+    }
+
+    .hero::before {
+      background-position: center 52%;
+    }
+
+    .animal-card__body {
+      padding: var(--space-medium);
+    }
+  }
+
+  /* Tablet and desktop hero background */
+  @media (min-width: 44rem) and (max-width: 99.99rem) {
+    .hero {
+      min-block-size: clamp(18rem, 35vw, 36rem);
+    }
+
+    .hero::before {
+      background-image: linear-gradient(
+        to bottom,
+        rgba(17,19,26,.10),
+        rgba(17,19,26,.18) 62%,
+        var(--color-deep-night)
+        ),
+        url("../images/sonoran-desert-twilight-ultrawide.webp");
+      background-position: center 60%;
+    }
+  }
+
+  /* Ultrawide hero background */
+  @media (min-width: 100rem) {
+    .hero {
+      min-block-size: clamp(36rem, 35vw, 48rem);
+    }
+
+    .hero::before {
+      inline-size: 100vw;
+      -webkit-mask-image: none;
+      mask-image: none;
+      background-image: linear-gradient(
+        to bottom,
+        rgba(17,19,26,.10),
+        rgba(17,19,26,.18) 62%,
+        var(--color-deep-night)
+        ),
+        url("../images/sonoran-desert-twilight-ultrawide.webp");
+      background-position: center 60%;
+      background-size: cover;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    body {
+      color: black;
+      font-size: 11pt;
+      background: white;
+    }
+
+    a {
+      color: black;
+    }
+
+    .site-header {
+      position: static;
+    }
+
+    .site-header nav, .button, .skip-link, .animal-card__media {
+      display: none;
+    }
+
+    .site-header, .site-footer {
+      color: black;
+      background: white;
+      border: 0;
+    }
+
+    .hero {
+      min-block-size: auto;
+      padding-block: 1rem;
+    }
+
+    .hero::before {
+      display: none;
+    }
+
+    .section {
+      margin-bottom: 1rem;
+    }
+
+    .animal-grid {
+      display: block;
+    }
+
+    .animal-card {
+      margin-bottom: 1rem;
+      color: black;
+      border-color: #999;
+      background: white;
+      break-inside: avoid;
+    }
+
+    .fun-fact {
+      color: black;
+      border-color: #999;
+      background: white;
+      break-inside: avoid;
+    }
+
+    .category-tag, .fun-fact h2, .u-muted {
+      color: black;
+    }
+  }
+}
