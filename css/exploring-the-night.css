@@ -417,4 +417,16 @@
       max-inline-size: 54rem;
     }
   }
+
+  /* Text color hierarchy */
+  @media screen {
+    .stage > h2,
+    .stage h3 {
+      color: var(--color-desert-sand);
+    }
+
+    .gear strong {
+      color: var(--color-text);
+    }
+  }
 }
