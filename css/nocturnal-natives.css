@@ -1,0 +1,260 @@
+/* Nocturnal Natives Stylesheet */
+@layer overrides {
+  .natives-page .section-heading {
+    margin-block-start: var(--space-large);
+  }
+
+  .natives-page .nav-link[aria-current="page"] {
+    color: var(--color-prickly-pear);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--color-prickly-pear);
+  }
+
+  .natives-page .nav-link[aria-current="page"]:hover {
+    color: var(--color-prickly-pear);
+    text-decoration: none;
+  }
+
+  .natives-page .animal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 44rem) and (max-width: 63.99rem) {
+    .natives-page .animal-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .natives-page .animal-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .natives-page .animal-card,
+  .natives-page .animal-card:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+    grid-column: auto;
+    overflow: visible;
+  }
+
+  .natives-page .profile-card__inner {
+    display: grid;
+    flex: 1;
+    min-inline-size: 0;
+    transform-style: preserve-3d;
+    transition: transform 750ms cubic-bezier(.25, 1, .25, 1);
+  }
+
+  .natives-page .profile-card.is-flipped .profile-card__inner {
+    transform: rotateY(180deg);
+  }
+
+  .natives-page .profile-card__face {
+    position: relative;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .natives-page .profile-card__back {
+    padding: 0.75rem var(--space-medium);
+    transform: rotateY(180deg);
+  }
+
+  .natives-page .profile-card__back h2 {
+    margin-block-end: var(--space-small);
+    font-size: 1.25rem;
+  }
+
+  .natives-page .profile-card__back > p {
+    margin-block-end: 0;
+    padding-block-end: var(--space-small);
+    color: var(--color-text);
+    border-block-end: 1px solid var(--color-rock-umber);
+  }
+
+  .natives-page .profile-card__fact {
+    margin-block: var(--space-small);
+    padding: 0.75rem;
+    border: 1px solid var(--color-palo-verde);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+  }
+
+  .natives-page .profile-card__fact h3 {
+    margin-block: 0 0.25rem;
+    color: var(--color-palo-verde);
+  }
+
+  .natives-page .profile-card__fact p {
+    margin-block-end: 0;
+    color: var(--color-text);
+  }
+
+  .natives-page .profile-card__back .profile-card__action {
+    align-self: center;
+    min-block-size: 2.75rem;
+    margin-block-start: auto;
+    padding: 0.5rem;
+  }
+
+  .natives-page .animal-card__media,
+  .natives-page .animal-card:nth-child(3) .animal-card__media {
+    aspect-ratio: 16 / 10;
+    min-block-size: 0;
+  }
+
+  .natives-page .animal-card__media::before {
+    content: none;
+  }
+
+  .natives-page .animal-card__body {
+    flex: 1;
+  }
+
+  .natives-page .profile-card__action {
+    display: inline-block;
+    align-self: flex-start;
+    margin-block-start: auto;
+    padding: var(--space-small) 0 0;
+    color: var(--color-prickly-pear);
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .natives-page .profile-card__action::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  /* Hover stays pink; selected stays pink until another card is flipped. */
+  .natives-page .profile-card:hover, .natives-page .profile-card:focus-within, .natives-page .profile-card.is-flipped {
+    border-color: var(--color-prickly-pear);
+  }
+
+  .natives-page .profile-card:focus-within {
+    outline: 3px solid var(--color-prickly-pear);
+    outline-offset: 3px;
+  }
+
+  .natives-page .profile-card__action:focus-visible {
+    outline-color: var(--color-prickly-pear);
+  }
+
+  @media screen and (min-width: 44rem) {
+    .natives-page .animal-card__media,
+    .natives-page .animal-card:nth-child(3) .animal-card__media {
+      aspect-ratio: 16 / 9;
+    }
+
+    .natives-page .profile-card__front .animal-card__body p {
+      margin-block-end: 0.5rem;
+    }
+
+    .natives-page .profile-card__back {
+      gap: 0.5rem;
+      padding: 1.25rem 1rem;
+    }
+
+    .natives-page .profile-card__back h2 {
+      margin-block-end: 0;
+    }
+
+    .natives-page .profile-card__back > p {
+      padding-block-end: 0.75rem;
+    }
+
+    .natives-page .profile-card__fact {
+      margin-block: auto;
+    }
+
+    .natives-page .profile-card__back .profile-card__action {
+      margin-block-start: 0;
+    }
+  }
+
+  @media screen and (max-width: 43.99rem) {
+    .natives-page .profile-card__inner {
+      position: relative;
+    }
+
+    .natives-page .profile-card:not(.is-flipped) .profile-card__back,
+    .natives-page .profile-card.is-flipped .profile-card__front {
+      position: absolute;
+      inset: 0;
+    }
+
+    .natives-page .profile-card__front {
+      display: grid;
+      grid-template-columns: 50% minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      align-content: start;
+      gap: 0;
+      padding: 0;
+    }
+
+    .natives-page .profile-card__front .animal-card__media {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: stretch;
+      aspect-ratio: 4 / 3;
+      border-radius: 0;
+    }
+
+    .natives-page .profile-card__front .animal-card__body {
+      display: contents;
+    }
+
+    .natives-page .profile-card__identity {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+      padding: 0.75rem;
+    }
+
+    .natives-page .profile-card__identity h2 {
+      margin-block-end: 0;
+      font-size: 1.25rem;
+      color: var(--color-text);
+      overflow-wrap: anywhere;
+    }
+
+    .natives-page .profile-card__identity .category-tag {
+      margin-block-end: 0.5rem;
+    }
+
+    .natives-page .profile-card__front .animal-card__body p {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin: 0;
+      padding: 0.75rem 1rem 0;
+    }
+
+    .natives-page .profile-card__action {
+      align-self: center;
+      justify-self: center;
+      min-block-size: 2.75rem;
+      margin-block-start: 0;
+      padding: 0.5rem;
+    }
+
+    .natives-page .profile-card__front .profile-card__action {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      margin-block: 0.25rem;
+    }
+  }
+}
