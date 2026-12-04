@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Learn about the challenges facing nocturnal wildlife in the Sonoran Desert and the habitats they depend on."
+    >
+    <title>Challenges | Desert After Dark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/expandable-cards.css">
+    <link rel="stylesheet" href="css/challenges.css">
+    <script defer src="js/expandable-cards.js"></script>
+    <script defer src="js/challenges.js"></script>
+    <script defer src="js/navigation.js"></script>
+  </head>
+  <body class="expandable-cards-page challenges-page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-layout">
+        <a class="site-name" href="index.html">Desert After Dark</a>
+        <nav aria-label="Main navigation">
+          <div id="menuToggle">
+            <input id="menuCheckbox" type="checkbox" aria-controls="menu" aria-label="Toggle navigation menu">
+            <span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span>
+            <ul id="menu" class="nav-list">
+              <li><a class="nav-link" href="nocturnal-natives.html">Nocturnal Natives</a></li>
+              <li><a class="nav-link" href="adaptations.html">Adaptations</a></li>
+              <li><a class="nav-link" href="challenges.html" aria-current="page">Challenges</a></li>
+              <li><a class="nav-link" href="exploring-the-night.html">Exploring the Night</a></li>
+              <li><a class="nav-link" href="about.html">About</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container" tabindex="-1">
+      <section class="section" aria-labelledby="challenges-title">
+        <header class="section-heading">
+          <h1 id="challenges-title">Challenges</h1>
+          <p class="section-lead">Life after dark depends on more than the ability to survive in darkness.</p>
+          <p>Explore the threats facing nocturnal wildlife and the habitats they depend on.</p>
+        </header>
+        <div class="expandable-grid">
+          <article id="habitat-loss" class="expandable-card" data-title="Habitat Loss">
+            <div class="expandable-card__media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="images/habitat-loss-320.webp 320w, images/habitat-loss-640.webp 640w, images/habitat-loss-960.webp 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                >
+                <img
+                  class="expandable-card__image"
+                  src="images/habitat-loss-640.jpg"
+                  srcset="images/habitat-loss-320.jpg 320w, images/habitat-loss-640.jpg 640w, images/habitat-loss-960.jpg 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                  width="960"
+                  height="600"
+                  alt="Aerial view of a large industrial construction site surrounded by cleared desert land near Phoenix."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+            <div class="expandable-card__overview">
+              <span class="category-tag">Habitat</span>
+              <h2>Habitat Loss</h2>
+              <p>Development can reduce the spaces wildlife depends on.</p>
+              <p class="expandable-card__teaser" aria-hidden="true">A den or feeding area can disappear as land is cleared.</p>
+            </div>
+            <button
+              class="expandable-card__toggle"
+              type="button"
+              aria-controls="habitat-loss-details"
+              aria-expanded="false"
+              aria-label="Show details for Habitat Loss"
+            ></button>
+            <div
+              id="habitat-loss-details"
+              class="expandable-card__details"
+              role="region"
+              tabindex="-1"
+              inert
+              aria-hidden="true"
+              aria-label="Habitat Loss details"
+            >
+              <span class="category-tag">Habitat</span>
+              <h2>Habitat Loss</h2>
+              <p>When desert scrub is cleared for housing or other development, animals lose more than open space. Kit foxes can lose den sites, ringtails can lose rocky shelters, and insect-eating animals can lose feeding grounds.</p>
+              <p>Small patches of habitat may no longer be connected to one another. Protecting native vegetation and natural corridors helps wildlife reach food, water, and shelter without crossing developed areas.</p>
+            </div>
+            <span class="expandable-card__indicator" aria-hidden="true">+</span>
+          </article>
+          <article id="roads-traffic" class="expandable-card" data-title="Roads &amp; Traffic">
+            <div class="expandable-card__media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="images/roads-traffic-320.webp 320w, images/roads-traffic-640.webp 640w, images/roads-traffic-960.webp 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                >
+                <img
+                  class="expandable-card__image"
+                  src="images/roads-traffic-640.jpg"
+                  srcset="images/roads-traffic-320.jpg 320w, images/roads-traffic-640.jpg 640w, images/roads-traffic-960.jpg 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                  width="960"
+                  height="600"
+                  alt="Paved road winding through desert vegetation and saguaros."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+            <div class="expandable-card__overview">
+              <span class="category-tag">Infrastructure</span>
+              <h2>Roads &amp; Traffic</h2>
+              <p>Roads can divide habitats and expose animals to vehicles.</p>
+              <p class="expandable-card__teaser" aria-hidden="true">A nighttime crossing can become a dangerous journey.</p>
+            </div>
+            <button
+              class="expandable-card__toggle"
+              type="button"
+              aria-controls="roads-traffic-details"
+              aria-expanded="false"
+              aria-label="Show details for Roads &amp; Traffic"
+            ></button>
+            <div
+              id="roads-traffic-details"
+              class="expandable-card__details"
+              role="region"
+              tabindex="-1"
+              inert
+              aria-hidden="true"
+              aria-label="Roads &amp; Traffic details"
+            >
+              <span class="category-tag">Infrastructure</span>
+              <h2>Roads &amp; Traffic</h2>
+              <p>Roads cut across routes that nocturnal animals use to hunt, find mates, and return to shelter. Snakes and other small animals are especially difficult to notice on pavement after dark, increasing the risk of collisions.</p>
+              <p>Busy roads can also act as barriers between populations. Wildlife crossings and fencing designed to guide animals toward those crossings help reconnect habitat and reduce collisions.</p>
+            </div>
+            <span class="expandable-card__indicator" aria-hidden="true">+</span>
+          </article>
+          <article id="climate-change" class="expandable-card" data-title="Climate Change">
+            <div class="expandable-card__media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="images/climate-change-320.webp 320w, images/climate-change-640.webp 640w, images/climate-change-960.webp 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                >
+                <img
+                  class="expandable-card__image"
+                  src="images/climate-change-640.jpg"
+                  srcset="images/climate-change-320.jpg 320w, images/climate-change-640.jpg 640w, images/climate-change-960.jpg 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                  width="960"
+                  height="600"
+                  alt="Dry soil broken into deep cracks."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+            <div class="expandable-card__overview">
+              <span class="category-tag">Environment</span>
+              <h2>Climate Change</h2>
+              <p>Changing conditions can affect food, water, and shelter.</p>
+              <p class="expandable-card__teaser" aria-hidden="true">Even animals active at night depend on a changing climate.</p>
+            </div>
+            <button
+              class="expandable-card__toggle"
+              type="button"
+              aria-controls="climate-change-details"
+              aria-expanded="false"
+              aria-label="Show details for Climate Change"
+            ></button>
+            <div
+              id="climate-change-details"
+              class="expandable-card__details"
+              role="region"
+              tabindex="-1"
+              inert
+              aria-hidden="true"
+              aria-label="Climate Change details"
+            >
+              <span class="category-tag">Environment</span>
+              <h2>Climate Change</h2>
+              <p>Being active after sunset helps desert animals escape daytime heat, but warmer nights can reduce that relief. Drought and changing rainfall can also limit water, native plant growth, and the insects and seeds that wildlife feeds on.</p>
+              <p>Species that depend on temporary rain pools, such as Couch’s spadefoot, may face changes in when or how often breeding habitat becomes available. Protecting diverse habitats helps wildlife cope with changing conditions.</p>
+            </div>
+            <span class="expandable-card__indicator" aria-hidden="true">+</span>
+          </article>
+          <article id="invasive-species" class="expandable-card" data-title="Invasive Species">
+            <div class="expandable-card__media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="images/invasive-species-320.webp 320w, images/invasive-species-640.webp 640w, images/invasive-species-960.webp 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                >
+                <img
+                  class="expandable-card__image"
+                  src="images/invasive-species-640.jpg"
+                  srcset="images/invasive-species-320.jpg 320w, images/invasive-species-640.jpg 640w, images/invasive-species-960.jpg 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                  width="960"
+                  height="600"
+                  alt="Dense dry buffelgrass growing among saguaros and prickly pear cacti."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+            <div class="expandable-card__overview">
+              <span class="category-tag">Ecology</span>
+              <h2>Invasive Species</h2>
+              <p>Non-native species can change desert ecosystems.</p>
+              <p class="expandable-card__teaser" aria-hidden="true">Buffelgrass can turn desert habitat into continuous fuel for fire.</p>
+            </div>
+            <button
+              class="expandable-card__toggle"
+              type="button"
+              aria-controls="invasive-species-details"
+              aria-expanded="false"
+              aria-label="Show details for Invasive Species"
+            ></button>
+            <div
+              id="invasive-species-details"
+              class="expandable-card__details"
+              role="region"
+              tabindex="-1"
+              inert
+              aria-hidden="true"
+              aria-label="Invasive Species details"
+            >
+              <span class="category-tag">Ecology</span>
+              <h2>Invasive Species</h2>
+              <p>Buffelgrass is an invasive plant that competes with native Sonoran Desert vegetation for water and space. Dense stands connect patches of dry fuel, allowing fire to spread through areas that historically had little continuous vegetation.</p>
+              <p>Saguaros and many other native plants are poorly adapted to frequent fire. When these plants are lost, animals such as elf owls lose nesting habitat, while other wildlife loses shelter and food. Removing buffelgrass helps restore native habitat.</p>
+            </div>
+            <span class="expandable-card__indicator" aria-hidden="true">+</span>
+          </article>
+          <article id="human-disturbance" class="expandable-card" data-title="Human Disturbance">
+            <div class="expandable-card__media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="images/human-disturbance-320.webp 320w, images/human-disturbance-640.webp 640w, images/human-disturbance-960.webp 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                >
+                <img
+                  class="expandable-card__image"
+                  src="images/human-disturbance-640.jpg"
+                  srcset="images/human-disturbance-320.jpg 320w, images/human-disturbance-640.jpg 640w, images/human-disturbance-960.jpg 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                  width="960"
+                  height="600"
+                  alt="Campers, a tent trailer and vehicles among desert vegetation."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+            <div class="expandable-card__overview">
+              <span class="category-tag">Behavior</span>
+              <h2>Human Disturbance</h2>
+              <p>Noise and close encounters can interrupt natural behavior.</p>
+              <p class="expandable-card__teaser" aria-hidden="true">A wildlife encounter should not interrupt an animal’s night.</p>
+            </div>
+            <button
+              class="expandable-card__toggle"
+              type="button"
+              aria-controls="human-disturbance-details"
+              aria-expanded="false"
+              aria-label="Show details for Human Disturbance"
+            ></button>
+            <div
+              id="human-disturbance-details"
+              class="expandable-card__details"
+              role="region"
+              tabindex="-1"
+              inert
+              aria-hidden="true"
+              aria-label="Human Disturbance details"
+            >
+              <span class="category-tag">Behavior</span>
+              <h2>Human Disturbance</h2>
+              <p>Human activity can interrupt an animal’s normal behavior even when its habitat remains intact. Loud noise, approaching a den, or pursuing an animal can cause it to stop feeding, flee, or abandon a resting place.</p>
+              <p>Feeding wildlife can also change its behavior and encourage it to approach people or roads. Keeping a respectful distance, staying on designated trails, and leaving shelters untouched help protect wildlife while allowing people to enjoy the desert.</p>
+            </div>
+            <span class="expandable-card__indicator" aria-hidden="true">+</span>
+          </article>
+          <article id="chemical-pollution" class="expandable-card" data-title="Chemical Pollution">
+            <div class="expandable-card__media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="images/chemical-pollution-320.webp 320w, images/chemical-pollution-640.webp 640w, images/chemical-pollution-960.webp 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                >
+                <img
+                  class="expandable-card__image"
+                  src="images/chemical-pollution-640.jpg"
+                  srcset="images/chemical-pollution-320.jpg 320w, images/chemical-pollution-640.jpg 640w, images/chemical-pollution-960.jpg 960w"
+                  sizes="(min-width: 64rem) 34rem, (min-width: 44rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                  width="960"
+                  height="600"
+                  alt="Agricultural crop sprayer applying liquid to a field."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+            <div class="expandable-card__overview">
+              <span class="category-tag">Pollution</span>
+              <h2>Chemical Pollution</h2>
+              <p>Pesticides can affect insects and the animals that eat them.</p>
+              <p class="expandable-card__teaser" aria-hidden="true">The effects of a chemical can extend beyond its target.</p>
+            </div>
+            <button
+              class="expandable-card__toggle"
+              type="button"
+              aria-controls="chemical-pollution-details"
+              aria-expanded="false"
+              aria-label="Show details for Chemical Pollution"
+            ></button>
+            <div
+              id="chemical-pollution-details"
+              class="expandable-card__details"
+              role="region"
+              tabindex="-1"
+              inert
+              aria-hidden="true"
+              aria-label="Chemical Pollution details"
+            >
+              <span class="category-tag">Pollution</span>
+              <h2>Chemical Pollution</h2>
+              <p>Pesticides can affect animals beyond the species they are intended to control. Insecticides may reduce the prey available to geckos, bats, and insect-eating owls.</p>
+              <p>Some rodent poisons can remain in prey animals and expose predators that eat them. This is called secondary poisoning. Reducing unnecessary chemical use and choosing targeted pest management can help limit unintended harm to desert wildlife.</p>
+            </div>
+            <span class="expandable-card__indicator" aria-hidden="true">+</span>
+          </article>
+        </div>
+        <noscript>
+          <h2>More about these challenges</h2>
+          <h3>Habitat Loss</h3>
+          <p>When desert scrub is cleared for housing or other development, animals lose more than open space. Kit foxes can lose den sites, ringtails can lose rocky shelters, and insect-eating animals can lose feeding grounds. Small patches of habitat may no longer be connected to one another. Protecting native vegetation and natural corridors helps wildlife reach food, water, and shelter without crossing developed areas.</p>
+          <h3>Roads &amp; Traffic</h3>
+          <p>Roads cut across routes that nocturnal animals use to hunt, find mates, and return to shelter. Snakes and other small animals are especially difficult to notice on pavement after dark, increasing the risk of collisions. Busy roads can also act as barriers between populations. Wildlife crossings and fencing designed to guide animals toward those crossings help reconnect habitat and reduce collisions.</p>
+          <h3>Climate Change</h3>
+          <p>Being active after sunset helps desert animals escape daytime heat, but warmer nights can reduce that relief. Drought and changing rainfall can also limit water, native plant growth, and the insects and seeds that wildlife feeds on. Species that depend on temporary rain pools, such as Couch’s spadefoot, may face changes in when or how often breeding habitat becomes available. Protecting diverse habitats helps wildlife cope with changing conditions.</p>
+          <h3>Invasive Species</h3>
+          <p>Buffelgrass is an invasive plant that competes with native Sonoran Desert vegetation for water and space. Dense stands connect patches of dry fuel, allowing fire to spread through areas that historically had little continuous vegetation. Saguaros and many other native plants are poorly adapted to frequent fire. When these plants are lost, animals such as elf owls lose nesting habitat, while other wildlife loses shelter and food. Removing buffelgrass helps restore native habitat.</p>
+          <h3>Human Disturbance</h3>
+          <p>Human activity can interrupt an animal’s normal behavior even when its habitat remains intact. Loud noise, approaching a den, or pursuing an animal can cause it to stop feeding, flee, or abandon a resting place. Feeding wildlife can also change its behavior and encourage it to approach people or roads. Keeping a respectful distance, staying on designated trails, and leaving shelters untouched help protect wildlife while allowing people to enjoy the desert.</p>
+          <h3>Chemical Pollution</h3>
+          <p>Pesticides can affect animals beyond the species they are intended to control. Insecticides may reduce the prey available to geckos, bats, and insect-eating owls. Some rodent poisons can remain in prey animals and expose predators that eat them. This is called secondary poisoning. Reducing unnecessary chemical use and choosing targeted pest management can help limit unintended harm to desert wildlife.</p>
+        </noscript>
+      </section>
+      <section id="light-pollution" class="section sky-demo" aria-labelledby="sky-title">
+        <header class="section-heading">
+          <h2 id="sky-title">The Disappearing Night</h2>
+          <p>Light pollution changes the darkness that nocturnal wildlife depends on.</p>
+        </header>
+        <div id="sky-view" class="sky-view">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/natural-darkness-640.webp 640w, images/natural-darkness-1120.webp 1120w, images/natural-darkness-1680.webp 1680w"
+              sizes="(min-width: 70rem) 68rem, calc(100vw - 2rem)"
+            >
+            <img
+              src="images/natural-darkness-1120.jpg"
+              srcset="images/natural-darkness-640.jpg 640w, images/natural-darkness-1120.jpg 1120w, images/natural-darkness-1680.jpg 1680w"
+              sizes="(min-width: 70rem) 68rem, calc(100vw - 2rem)"
+              width="1680"
+              height="560"
+              alt="Illustrative moonless desert landscape with silhouetted saguaros beneath a star-filled night sky."
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+          <picture class="sky-view__glow" aria-hidden="true">
+            <source
+              type="image/webp"
+              srcset="images/heavy-skyglow-640.webp 640w, images/heavy-skyglow-1120.webp 1120w, images/heavy-skyglow-1680.webp 1680w"
+              sizes="(min-width: 70rem) 68rem, calc(100vw - 2rem)"
+            >
+            <img
+              src="images/heavy-skyglow-1120.jpg"
+              srcset="images/heavy-skyglow-640.jpg 640w, images/heavy-skyglow-1120.jpg 1120w, images/heavy-skyglow-1680.jpg 1680w"
+              sizes="(min-width: 70rem) 68rem, calc(100vw - 2rem)"
+              width="1680"
+              height="560"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+        </div>
+        <div id="sky-controls" hidden>
+          <div class="sky-control-heading">
+            <label for="sky-light">Artificial light</label>
+          </div>
+          <input
+            id="sky-light"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="50"
+            aria-describedby="sky-explanation"
+            aria-valuetext="Moderate skyglow"
+          >
+          <div class="sky-labels" aria-hidden="true"><span>Natural darkness</span><span>Heavy skyglow</span></div>
+          <p id="sky-explanation" class="sky-note">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <path d="M12 11v5"></path>
+              <circle cx="12" cy="7.5" fill="currentColor" r="0.8" stroke="none"></circle>
+            </svg>
+            <span>Move the slider to see how increasing artificial light brightens the sky and reduces the visibility of stars.</span>
+          </p>
+        </div>
+        <div class="sky-information">
+          <h3>How artificial light affects wildlife</h3>
+          <p>Light from buildings, roads, and outdoor fixtures can brighten the nighttime sky and change the conditions animals rely on to find food, avoid predators, or navigate. Artificial light can attract insects and alter the activity of bats and other nocturnal animals.</p>
+          <p class="u-mb-0">Shield outdoor fixtures, direct light downward, and use only the amount of light needed. Preserving natural darkness helps protect the habitats that nocturnal wildlife depends on.</p>
+        </div>
+        <aside class="fun-fact sky-fact" aria-labelledby="sky-fact-title">
+          <div class="fun-fact__layout">
+            <h3 id="sky-fact-title"><span>Did You</span> <span>Know?</span></h3>
+            <div>
+              <p>Light pollution has become so widespread that nearly four out of five North Americans live somewhere they can no longer see the Milky Way.</p>
+              <p class="u-mb-0">Even hundreds of miles from a city, its lights can still affect the night sky. The National Park Service has documented skyglow originating more than 200 miles away.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p class="u-mb-0">Desert After Dark — GIT 414 Capstone</p>
+      </div>
+    </footer>
+  </body>
+</html>
