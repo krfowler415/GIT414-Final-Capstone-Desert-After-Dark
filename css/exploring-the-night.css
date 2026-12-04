@@ -420,7 +420,6 @@
 
   /* Text color hierarchy */
   @media screen {
-    .stage > h2,
     .stage h3 {
       color: var(--color-desert-sand);
     }
